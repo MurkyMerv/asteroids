@@ -1,3 +1,4 @@
+import sys
 import pygame
 
 from constants import *
@@ -29,6 +30,12 @@ def main():
                 return
         
         updatable_group.update(dt)
+
+        for obj in asteroids_group:
+            if player1.collides_with(obj):
+                print("Game over!")
+                sys.exit()
+
         screen.fill((0,0,0))
         
         for obj in drawable_group:
