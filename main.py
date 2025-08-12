@@ -38,6 +38,10 @@ def main():
             if player1.collides_with(obj):
                 print("Game over!")
                 sys.exit()
+            for bullet in shots_group:
+                if bullet.collides_with(obj):
+                    obj.split()
+                    bullet.kill()
 
         screen.fill((0,0,0))
         
